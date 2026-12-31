@@ -162,7 +162,7 @@
       justify-content: space-between;
       align-items: center;
       padding: 14px 16px 22px;
-      background: linear-gradient(to bottom, rgba(9, 6, 22, 0.92) 60%, rgba(9, 6, 22, 0));
+      background: linear-gradient(to bottom, rgba(9, 6, 22, 0.94) 60%, rgba(9, 6, 22, 0));
       pointer-events: none;
     }
 
@@ -234,13 +234,12 @@
     .secret-box {
       display: none;
       margin: 14px 0 18px;
-      padding: 16px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(255, 143, 171, 0.18), rgba(255, 209, 102, 0.15));
-      border: 1px solid rgba(255, 143, 171, 0.4);
-      font-size: 15px;
-      line-height: 1.6;
-      color: #fff0f5;
+      padding: 20px 15px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 117, 143, 0.20), rgba(255, 209, 102, 0.14), rgba(142, 125, 255, 0.16));
+      border: 1px solid rgba(255, 175, 204, 0.55);
+      box-shadow: 0 0 28px rgba(255, 143, 171, 0.22);
+      text-align: center;
       animation: popIn 0.45s ease;
     }
 
@@ -286,6 +285,65 @@
     @keyframes popIn {
       from { opacity: 0; transform: scale(0.92); }
       to { opacity: 1; transform: scale(1); }
+    }
+  
+    .secret-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #ffd166;
+      margin-bottom: 10px;
+      letter-spacing: 0.3px;
+    }
+    .secret-text {
+      font-size: 14.8px;
+      line-height: 1.68;
+      color: #fff5f8;
+      margin-bottom: 10px;
+    }
+    .cd-label {
+      font-size: 12px;
+      color: #ffe5ec;
+      opacity: 0.92;
+      margin-top: 12px;
+    }
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin: 8px 0 14px;
+    }
+    .cd-item {
+      background: rgba(0, 0, 0, 0.36);
+      border: 1px solid rgba(255, 209, 102, 0.38);
+      border-radius: 12px;
+      padding: 8px 2px;
+    }
+    .cd-item b {
+      display: block;
+      font-size: 16px;
+      color: #ffd166;
+      line-height: 1.2;
+    }
+    .cd-item span {
+      display: block;
+      font-size: 10px;
+      color: #e6dff5;
+      margin-top: 2px;
+    }
+    .love-line {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: #ffccd5;
+      text-shadow: 0 0 14px rgba(255, 117, 143, 0.5);
+      margin: 12px 0 8px;
+    }
+    .secret-sign {
+      font-style: italic;
+      font-size: 14px;
+      color: #ffe5ec;
+      opacity: 0.92;
+      margin-top: 4px;
     }
   </style>
 </head>
@@ -340,10 +398,20 @@
       </div>
 
       <div id="secretBox" class="secret-box">
-        💌 <strong>Ek chhota sa promise:</strong><br>
-        2027 mein bhi thodi bahut ladai hogi aur shayad main phir 2 min bol kar 5 min laga doon 😅...
-        par chahe kuch bhi ho jaye, tumhara saath kabhi nahi chhodunga! 🫂❤️<br>
-        <em>— Tumhara wahi, ch0r 😌✨</em>
+        <div class="secret-title">💌 Ek Secret Message</div>
+        <p class="secret-text">
+          Ab main seedha <strong>1-1-2028</strong> ko wapas aaunga... aur aapko to pata hi hai mera target kya hai 🎯✨
+        </p>
+        <p class="secret-text">
+          Yeh kabhi mat sochna ki main aapko bhool jaunga 🥺💔 Chahe kitna bhi waqt ya doori aa jaye, aap mere liye sabse khaas person rahi ho aur hamesha rahogi 🤍🤞
+        </p>
+        <div class="cd-label">⏳ 1 January 2028 aane mein baaki...</div>
+        <div id="cdTimer" class="cd-grid"></div>
+        <div class="love-line">
+          I really love you ❤️<br>
+          Miss you 🥺💫
+        </div>
+        <div class="secret-sign">— Aapka wahi, ch0r 😌✨</div>
       </div>
 
       <div class="actions">
@@ -559,6 +627,34 @@
       requestAnimationFrame(animate);
     }
     animate();
+  
+    function updateReturnCountdown() {
+      const el = document.getElementById("cdTimer");
+      if (!el) return;
+      const target = new Date("2028-01-01T00:00:00+05:30").getTime();
+      const diff = target - Date.now();
+      if (diff <= 0) {
+        el.innerHTML = '<div style="grid-column:1/-1;color:#ffd166;font-weight:700;">Main wapas aa gaya! 1 Jan 2028 🎉❤️</div>';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const sec = Math.floor((diff % 60000) / 1000);
+      el.innerHTML =
+        `<div class="cd-item"><b>${d}</b><span>Days</span></div>` +
+        `<div class="cd-item"><b>${String(h).padStart(2, "0")}</b><span>Hrs</span></div>` +
+        `<div class="cd-item"><b>${String(m).padStart(2, "0")}</b><span>Min</span></div>` +
+        `<div class="cd-item"><b>${String(sec).padStart(2, "0")}</b><span>Sec</span></div>`;
+    }
+    updateReturnCountdown();
+    setInterval(updateReturnCountdown, 1000);
+
+    secretBtn.addEventListener("click", () => {
+      setTimeout(() => {
+        secretBox.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 120);
+    });
   </script>
 </body>
 </html>
